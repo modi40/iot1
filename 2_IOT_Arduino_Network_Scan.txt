@@ -1,0 +1,45 @@
+/*
+ * Supported Boards & Libraries:
+ *   - Arduino Uno WiFi Rev2 / Nano 33 IoT / MKR WiFi 1010 -> #include <WiFiNINA.h>
+ *   - ESP8266 (NodeMCU / Wemos D1 Mini) -> replace with #include <ESP8266WiFi.h>
+ *   - ESP32 DevKit -> replace with #include <WiFi.h>
+ * Note: Standard Arduino Uno does NOT have built-in Wi-Fi hardware.
+ */
+
+#include <SPI.h>
+#include <WiFiNINA.h>
+
+void setup() {
+  Serial.begin(9600);
+  while (!Serial) {
+    ;
+  }
+
+  if (WiFi.status() == WL_NO_MODULE) {
+    Serial.println("Communication with WiFi module failed!");
+    while (true);
+  }
+
+  Serial.println("Scanning available networks...");
+}
+
+void loop() {
+  int numSsid = WiFi.scanNetworks();
+  if (numSsid == -1) {
+    Serial.println("Couldn't get a WiFi connection");
+  } else {
+    Serial.print("Number of available networks: ");
+    Serial.println(numSsid);
+
+    for (int i = 0; i < numSsid; i++) {
+      Serial.print(i + 1);
+      Serial.print(") ");
+      Serial.print(WiFi.SSID(i));
+      Serial.print("\tSignal: ");
+      Serial.print(WiFi.RSSI(i));
+      Serial.println(" dBm");
+    }
+  }
+  Serial.println();
+  delay(10000);
+}

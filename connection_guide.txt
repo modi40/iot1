@@ -1,0 +1,10 @@
+[NEWLY PREPARED CONNECTION GUIDE]
+Arduino Wi-Fi Practicals (Slips 1, 5, 12, 16)
+
+Note: A standard Arduino Uno does NOT have built-in Wi-Fi hardware.
+Use one of the following supported boards/modules:
+1. Arduino Uno WiFi Rev2 / Nano 33 IoT / MKR WiFi 1010 (uses <WiFiNINA.h> over USB)
+2. ESP8266 NodeMCU / Wemos D1 Mini (uses <ESP8266WiFi.h> over USB)
+3. ESP32 DevKit (uses <WiFi.h> over USB)
+
+No external wiring is required when using a board with integrated Wi-Fi (USB cable to PC only).

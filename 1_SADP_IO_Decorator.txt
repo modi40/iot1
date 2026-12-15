@@ -1,0 +1,23 @@
+package exam;
+
+import java.io.*;
+
+public class LowerCase extends FilterInputStream {
+    LowerCase(InputStream in) {
+        super(in);
+    }
+
+    @Override
+    public int read() throws IOException {
+        int c = super.read();
+        return c == -1 ? -1 : Character.toLowerCase(c);
+    }
+
+    public static void main(String[] args) throws IOException {
+        LowerCase input = new LowerCase(System.in);
+        int c;
+        while ((c = input.read()) != -1 && c != '\n' && c != '\r') {
+            System.out.print((char) c);
+        }
+    }
+}
